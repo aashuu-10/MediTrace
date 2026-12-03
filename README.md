@@ -12,7 +12,7 @@ The WHO reports that at least 1 in 10 medicines in low- and middle-income countr
 
 | # | Check | What it catches |
 |---|---|---|
-| 1 | QR signature (ECDSA) | Forged or made-up codes |
+| 1 | QR signature (AES256) | Forged or made-up codes |
 | 2 | Supply-chain record (hash chain) | Missing or altered journey steps |
 | 3 | Photo match (ORB + RANSAC) | Packs that don't look like the real product |
 | 4 | Scan pattern | One code scanned many times or in many cities |
@@ -55,3 +55,59 @@ A real pack that isn't registered with MediTrace shows **"Can't confirm."**
 - **Android app:** Capacitor
 
 ## Run the backend
+cd backend
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python seed.py
+uvicorn main:app --reload --port 8000 --host 0.0.0.0
+
+
+
+## Run the frontend
+cd frontend
+npm install
+npm run dev -- --host
+
+
+Open `http://localhost:5173`.
+
+## Demo logins
+
+| Role | Username | Password |
+|---|---|---|
+| Manufacturer | maker | maker123 |
+| Distributor | distro | distro123 |
+| Pharmacy | pharma | pharma123 |
+| Regulator | regulator | reg123 |
+
+## Build the Android app
+cd frontend
+npm run build
+npx cap sync android
+
+
+
+Then open `frontend/android` in Android Studio and choose **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
+
+## Not included in this repository
+
+- The private signing key (`backend/keys/`), which must stay secret
+- The database, uploaded photos, and printed QR and seal files, which are generated locally
+
+## Limits (prototype)
+
+- Manufacturer data is simulated. Real manufacturers are not connected yet.
+- The offline recall check is designed but not fully live.
+- The current app UI is in English. Hindi and Bengali are planned.
+
+## Project layout
+backend/ FastAPI server, verification logic, demo data scripts
+frontend/ React web app and Android (Capacitor) project
+docs/ Screenshots for this README
+
+
+
+## Team
+
+Team Diamond, Paradigm Shift Hackathon 2026
