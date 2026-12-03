@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MediTrace</string>
+    <string name="title_activity_main">MediTrace</string>
+    <string name="package_name">com.meditrace.app</string>
+    <string name="custom_url_scheme">com.meditrace.app</string>
+</resources>

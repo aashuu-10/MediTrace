@@ -1,0 +1,8 @@
+{
+  "appId": "com.meditrace.app",
+  "appName": "MediTrace",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": true
+  }
+}

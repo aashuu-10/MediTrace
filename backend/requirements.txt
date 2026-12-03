@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pyjwt
+cryptography
+python-multipart
+qrcode[pil]
+opencv-python-headless
+numpy
+requests

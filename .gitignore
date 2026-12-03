@@ -1,0 +1,31 @@
+# Secrets: never upload
+*.pem
+.env
+*.db
+backend/keys/
+
+# Demo seal codes and QR files
+printed/
+
+# User uploads
+backend/uploads/
+
+# Python
+venv/
+.venv/
+.venv-1/
+__pycache__/
+*.pyc
+
+# Node / frontend
+node_modules/
+dist/
+
+# Android build output
+frontend/android/app/build/
+frontend/android/.gradle/
+frontend/android/local.properties
+
+# Editor
+.idea/
+*.iml
